@@ -1,0 +1,114 @@
+// ============================================================
+// FUNCIONES GENERALES
+// ============================================================
+
+// Confirmar eliminación
+function confirmarEliminar(mensaje) {
+    return confirm(mensaje || '¿Está seguro de eliminar este elemento?');
+}
+
+// Mostrar notificación
+function mostrarNotificacion(mensaje, tipo) {
+    const alerta = document.createElement('div');
+    alerta.className = `alert alert-${tipo || 'info'} alert-dismissible fade show`;
+    alerta.innerHTML = `
+        ${mensaje}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    const contenedor = document.querySelector('.container');
+    if (contenedor) {
+        contenedor.insertBefore(alerta, contenedor.firstChild);
+        setTimeout(() => {
+            alerta.remove();
+        }, 5000);
+    }
+}
+
+// ============================================================
+// FUNCIONES PARA VISITAS
+// ============================================================
+
+function verDetalleVisita(visitaId) {
+    window.location.href = `/visita/${visitaId}`;
+}
+
+function editarVisita(visitaId) {
+    window.location.href = `/visita/${visitaId}/editar`;
+}
+
+function eliminarVisita(visitaId) {
+    if (confirmarEliminar('¿Eliminar esta visita?')) {
+        fetch(`/visita/${visitaId}/eliminar`, { method: 'POST' })
+            .then(response => {
+                if (response.ok) {
+                    location.reload();
+                } else {
+                    mostrarNotificacion('Error al eliminar', 'danger');
+                }
+            });
+    }
+}
+
+// ============================================================
+// FUNCIONES PARA PERSONAL (TH)
+// ============================================================
+
+function agregarPersonal(jardinId) {
+    window.location.href = `/jardin/${jardinId}/personal/agregar`;
+}
+
+function editarPersonal(personalId) {
+    window.location.href = `/personal/${personalId}/editar`;
+}
+
+function eliminarPersonal(personalId) {
+    if (confirmarEliminar('¿Eliminar este personal?')) {
+        fetch(`/personal/${personalId}/eliminar`, { method: 'POST' })
+            .then(response => {
+                if (response.ok) {
+                    location.reload();
+                } else {
+                    mostrarNotificacion('Error al eliminar', 'danger');
+                }
+            });
+    }
+}
+
+// ============================================================
+// FUNCIONES PARA ACTAS
+// ============================================================
+
+function generarActa(visitaId) {
+    window.location.href = `/visita/${visitaId}/acta`;
+}
+
+function descargarWord(visitaId) {
+    window.location.href = `/visita/${visitaId}/acta/word`;
+}
+
+function imprimirActa() {
+    window.print();
+}
+
+// ============================================================
+// FUNCIONES PARA NUTRICIÓN
+// ============================================================
+
+function verNutricion(nutricionId) {
+    window.location.href = `/nutricion/${nutricionId}`;
+}
+
+// ============================================================
+// FUNCIONES PARA ARQUITECTAS
+// ============================================================
+
+function verArquitecta(arquitectaId) {
+    window.location.href = `/arquitecta/${arquitectaId}`;
+}
+
+// ============================================================
+// INICIALIZACIÓN
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('VACOMPANAMIENTO - Sistema cargado correctamente');
+});

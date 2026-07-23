@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Detalle de Nutrición{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('jardin_detalle', jardin_id=jardin.id) }}" class="btn btn-outline-secondary mb-3">
+    <i class="bi bi-arrow-left"></i> Volver
+</a>
+
+<div class="card">
+    <div class="card-header bg-success text-white">
+        <h3><i class="bi bi-heart-pulse"></i> Detalle de Visita de Nutrición</h3>
+        <p class="mb-0">{{ jardin.nombre }} ({{ jardin.codigo_sirbe }})</p>
+    </div>
+    <div class="card-body">
+        <p><strong>Fecha:</strong> {{ visita.fecha_visita.strftime('%d/%m/%Y %H:%M') }}</p>
+
+        <h5 class="border-bottom pb-2 text-primary">1. Elementos Faltantes</h5>
+        <p><strong>Elementos que faltan:</strong> {{ visita.elementos_falta or '-' }}</p>
+        <p><strong>Falta depósito:</strong> {{ visita.falta_deposito or '-' }}</p>
+        <p><strong>Falta medidas:</strong> {{ visita.falta_medidas or '-' }}</p>
+
+        <h5 class="border-bottom pb-2 text-primary mt-3">2. Equipos</h5>
+        <p><strong>Equipos frío:</strong> {{ visita.equipos_frio or '-' }}</p>
+        <p><strong>Equipo baja:</strong> {{ visita.equipo_baja or '-' }}</p>
+        <p><strong>Licuadora:</strong> {{ visita.licuadora or '-' }}</p>
+        <p><strong>Estufa:</strong> {{ visita.estufa or '-' }}</p>
+
+        <h5 class="border-bottom pb-2 text-primary mt-3">3. Alimentos</h5>
+        <p><strong>Almacenamiento alimentos:</strong> {{ visita.almacenamiento_alimentos or '-' }}</p>
+        <p><strong>Formatos alimentos:</strong> {{ visita.formatos_alimentos or '-' }}</p>
+        <p><strong>Documentos alimentos:</strong> {{ visita.documentos_alimentos or '-' }}</p>
+
+        <h5 class="border-bottom pb-2 text-primary mt-3">4. Prácticas</h5>
+        <p><strong>Prácticas TH:</strong> {{ visita.practicas_th or '-' }}</p>
+        <p><strong>Consulta manipula:</strong> {{ visita.consulta_manipula or '-' }}</p>
+        <p><strong>Cumple minuta:</strong> {{ visita.cumple_minuta or '-' }}</p>
+        <p><strong>Cumple porciones:</strong> {{ visita.cumple_porciones or '-' }}</p>
+        <p><strong>Pesa infanómetro:</strong> {{ visita.pesa_infanometro or '-' }}</p>
+        <p><strong>Pesa tallímetro:</strong> {{ visita.pesa_tallimetro or '-' }}</p>
+
+        <h5 class="border-bottom pb-2 text-primary mt-3">5. Acta Sanitaria</h5>
+        <p><strong>Acta sanitaria:</strong> {{ visita.acta_sanitaria or '-' }}</p>
+        <p><strong>Expedición acta sanitaria:</strong> {{ visita.expedicion_acta_sanitaria or '-' }}</p>
+        <p><strong>Califica inspección:</strong> {{ visita.califica_inspeccion or '-' }}</p>
+        <p><strong>Expedición acta inspección:</strong> {{ visita.expedicion_acta_inspeccion or '-' }}</p>
+
+        <h5 class="border-bottom pb-2 text-primary mt-3">6. Saneamiento</h5>
+        <p><strong>Plan saneamiento:</strong> {{ visita.plan_saneamiento or '-' }}</p>
+        <p><strong>Recipiente AVU:</strong> {{ visita.recipiente_avu or '-' }}</p>
+        <p><strong>Báscula pesaje:</strong> {{ visita.bascula_pesaje or '-' }}</p>
+        <p><strong>Áreas bolsas:</strong> {{ visita.areas_bolsas or '-' }}</p>
+        <p><strong>Estado contenedores:</strong> {{ visita.estado_contenedores or '-' }}</p>
+    </div>
+</div>
+
+<a href="{{ url_for('jardin_detalle', jardin_id=jardin.id) }}" class="btn btn-secondary mt-3">
+    <i class="bi bi-arrow-left"></i> Volver
+</a>
+{% endblock %}

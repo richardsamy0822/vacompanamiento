@@ -1,0 +1,292 @@
+{% extends "base.html" %}
+{% block title %}{{ jardin.nombre }}{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('index') }}" class="btn btn-outline-secondary mb-3">
+    <i class="bi bi-arrow-left"></i> Volver
+</a>
+
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <h3>{{ jardin.nombre }}</h3>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Código SIRBE:</strong> {{ jardin.codigo_sirbe }}</p>
+                <p><strong>Subdirección Local:</strong> {{ jardin.subdireccion_local or '-' }}</p>
+                <p><strong>Localidad:</strong> {{ jardin.localidad or '-' }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Dirección:</strong> {{ jardin.direccion or '-' }}</p>
+                <p><strong>Teléfono:</strong> {{ jardin.telefono or '-' }}</p>
+                <p><strong>Responsable:</strong> {{ jardin.responsable or '-' }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================== -->
+<!-- PESTAÑAS DE NAVEGACIÓN -->
+<!-- ========================================================== -->
+<ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
+    <!-- Pestaña 1: Visitas -->
+    <li class="nav-item">
+        <button class="nav-link active" id="visitas-tab" data-bs-toggle="tab" data-bs-target="#visitas" type="button">
+            <i class="bi bi-clipboard-check"></i> Visitas
+        </button>
+    </li>
+    <!-- Pestaña 2: Personal (TH) -->
+    <li class="nav-item">
+        <button class="nav-link" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal" type="button">
+            <i class="bi bi-people"></i> Personal (TH)
+        </button>
+    </li>
+    <!-- Pestaña 3: Nutrición -->
+    <li class="nav-item">
+        <button class="nav-link" id="nutricion-tab" data-bs-toggle="tab" data-bs-target="#nutricion" type="button">
+            <i class="bi bi-heart-pulse"></i> Nutrición
+        </button>
+    </li>
+    <!-- Pestaña 4: Arquitectas -->
+    <li class="nav-item">
+        <button class="nav-link" id="arquitecta-tab" data-bs-toggle="tab" data-bs-target="#arquitecta" type="button">
+            <i class="bi bi-building"></i> Arquitectas
+        </button>
+    </li>
+</ul>
+
+<!-- ========================================================== -->
+<!-- CONTENIDO DE LAS PESTAÑAS -->
+<!-- ========================================================== -->
+<div class="tab-content">
+
+    <!-- ========================================================== -->
+    <!-- PESTAÑA 1: VISITAS -->
+    <!-- ========================================================== -->
+    <div class="tab-pane fade show active" id="visitas" role="tabpanel">
+        <div class="d-flex justify-content-between mb-3">
+            <h4><i class="bi bi-clipboard-check text-primary"></i> Historial de Visitas</h4>
+            <a href="/jardin/{{ jardin.id }}/visita" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Nueva Visita
+            </a>
+        </div>
+        
+        {% if historico_visitas %}
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Realizada por</th>
+                        <th>Recibe</th>
+                        <th>Perfil</th>
+                        <th>Cobertura</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for visita in historico_visitas %}
+                    <tr>
+                        <td>{{ visita.fecha_visita.strftime('%d/%m/%Y %H:%M') }}</td>
+                        <td>{{ visita.visita_realizada_por or '-' }}</td>
+                        <td>{{ visita.recibe_visita or '-' }}</td>
+                        <td><span class="badge bg-info">{{ visita.perfil_recibe or '-' }}</span></td>
+                        <td>{{ visita.cobertura_autorizada or 0 }}</td>
+                        <td>
+                            {% if loop.first %}
+                                <span class="badge bg-success">Última</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Anterior</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('visita_detalle', visita_id=visita.id) }}" class="btn btn-sm btn-primary">
+                                <i class="bi bi-eye"></i> Ver Detalle
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> Este jardín aún no tiene visitas registradas.
+            <a href="/jardin/{{ jardin.id }}/visita" class="alert-link">Crear primera visita</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- PESTAÑA 2: PERSONAL (TH) -->
+    <!-- ========================================================== -->
+    <div class="tab-pane fade" id="personal" role="tabpanel">
+        <div class="d-flex justify-content-between mb-3">
+            <h4><i class="bi bi-people text-primary"></i> Talento Humano</h4>
+            <a href="/jardin/{{ jardin.id }}/personal/agregar" class="btn btn-success">
+                <i class="bi bi-person-plus"></i> Agregar Personal
+            </a>
+        </div>
+        
+        {% if personal %}
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Nombre Completo</th>
+                        <th>Perfil</th>
+                        <th>Nivel</th>
+                        <th>Contrato</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in personal %}
+                    <tr>
+                        <td>{{ p.primer_nombre }} {{ p.segundo_nombre or '' }} {{ p.primer_apellido }} {{ p.segundo_apellido or '' }}</td>
+                        <td><span class="badge bg-primary">{{ p.perfil }}</span></td>
+                        <td>{{ p.nivel_asignado or '-' }}</td>
+                        <td>{{ p.numero_contrato or '-' }}</td>
+                        <td>
+                            <a href="/personal/{{ p.id }}/editar" class="btn btn-sm btn-warning">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form method="POST" action="/personal/{{ p.id }}/eliminar" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar este personal?')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle"></i> No hay personal registrado para este jardín.
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- PESTAÑA 3: NUTRICIÓN -->
+    <!-- ========================================================== -->
+    <div class="tab-pane fade" id="nutricion" role="tabpanel">
+        <div class="d-flex justify-content-between mb-3">
+            <h4><i class="bi bi-heart-pulse text-success"></i> Visitas de Nutrición</h4>
+            <a href="/jardin/{{ jardin.id }}/nutricion" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Nueva Visita
+            </a>
+        </div>
+        
+        {% if jardin.visitas_nutricion %}
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Acta Sanitaria</th>
+                        <th>Califica Inspección</th>
+                        <th>Plan Saneamiento</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for visita in jardin.visitas_nutricion|sort(attribute='fecha_visita', reverse=true) %}
+                    <tr>
+                        <td>{{ visita.fecha_visita.strftime('%d/%m/%Y %H:%M') }}</td>
+                        <td>{{ visita.acta_sanitaria or '-' }}</td>
+                        <td>{{ visita.califica_inspeccion or '-' }}</td>
+                        <td>{{ visita.plan_saneamiento or '-' }}</td>
+                        <td>
+                            <a href="{{ url_for('nutricion_detalle', nutricion_id=visita.id) }}" class="btn btn-sm btn-primary">
+                                <i class="bi bi-eye"></i> Ver
+                            </a>
+                            {% if loop.first %}
+                                <span class="badge bg-success">Última</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> No hay visitas de nutrición registradas.
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- PESTAÑA 4: ARQUITECTAS -->
+    <!-- ========================================================== -->
+    <div class="tab-pane fade" id="arquitecta" role="tabpanel">
+        <div class="d-flex justify-content-between mb-3">
+            <h4><i class="bi bi-building text-primary"></i> Visitas de Arquitectas</h4>
+            <a href="/jardin/{{ jardin.id }}/arquitecta" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Nueva Visita
+            </a>
+        </div>
+        
+        {% if jardin.visitas_arquitectas %}
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Bomberos</th>
+                        <th>Protocolos</th>
+                        <th>Plan Riesgos</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for visita in jardin.visitas_arquitectas|sort(attribute='fecha_visita', reverse=true) %}
+                    <tr>
+                        <td>{{ visita.fecha_visita.strftime('%d/%m/%Y %H:%M') }}</td>
+                        <td>{{ visita.bomberos or '-' }}</td>
+                        <td>{{ visita.protocolos or '-' }}</td>
+                        <td>{{ visita.plan_riesgos or '-' }}</td>
+                        <td>
+                            <a href="{{ url_for('arquitecta_detalle', arquitecta_id=visita.id) }}" class="btn btn-sm btn-primary">
+                                <i class="bi bi-eye"></i> Ver
+                            </a>
+                            {% if loop.first %}
+                                <span class="badge bg-success">Última</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> No hay visitas de arquitectas registradas.
+        </div>
+        {% endif %}
+    </div>
+
+</div> <!-- Fin tab-content -->
+
+<!-- ========================================================== -->
+<!-- SCRIPTS PARA LAS PESTAÑAS -->
+<!-- ========================================================== -->
+<script>
+    // Activar la pestaña según la URL
+    document.addEventListener('DOMContentLoaded', function() {
+        // Si hay un hash en la URL, activar esa pestaña
+        if (window.location.hash) {
+            const tab = document.querySelector(`[data-bs-target="${window.location.hash}"]`);
+            if (tab) {
+                tab.click();
+            }
+        }
+    });
+</script>
+
+{% endblock %}

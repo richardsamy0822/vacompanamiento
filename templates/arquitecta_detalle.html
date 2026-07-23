@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Detalle de Arquitectas{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('jardin_detalle', jardin_id=jardin.id) }}" class="btn btn-outline-secondary mb-3">
+    <i class="bi bi-arrow-left"></i> Volver
+</a>
+
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h3><i class="bi bi-building"></i> Detalle de Visita de Arquitectas</h3>
+        <p class="mb-0">{{ jardin.nombre }} ({{ jardin.codigo_sirbe }})</p>
+    </div>
+    <div class="card-body">
+        <p><strong>Fecha:</strong> {{ visita.fecha_visita.strftime('%d/%m/%Y %H:%M') }}</p>
+
+        <h5 class="border-bottom pb-2 text-primary">1. Seguridad y Emergencias</h5>
+        <p><strong>Cambio clima:</strong> {{ visita.cambio_clima or '-' }}</p>
+        <p><strong>Directorio emergencias:</strong> {{ visita.directorio_emergencias or '-' }}</p>
+        <p><strong>Bomberos:</strong> {{ visita.bomberos or '-' }}</p>
+        <p><strong>Nivel riesgo bomberos:</strong> {{ visita.nivel_riesgo_bomberos or '-' }}</p>
+        <p><strong>Fecha bomberos:</strong> {{ visita.fecha_bomberos or '-' }}</p>
+        <p><strong>Protocolos:</strong> {{ visita.protocolos or '-' }}</p>
+        <p><strong>Medicamentos:</strong> {{ visita.medicamentos or '-' }}</p>
+        <p><strong>Plan riesgos:</strong> {{ visita.plan_riesgos or '-' }}</p>
+        <p><strong>Póliza:</strong> {{ visita.poliza or '-' }}</p>
+
+        <h5 class="border-bottom pb-2 text-primary mt-3">2. Dotación</h5>
+        <p><strong>Dotación:</strong> {{ visita.dotacion or '-' }}</p>
+        <p><strong>Cunas/corrales:</strong> {{ visita.cunas_corrales or '-' }}</p>
+        <p><strong>Mantenimiento cunas:</strong> {{ visita.mantenimiento_cunas or '-' }}</p>
+        <p><strong>Colchones:</strong> {{ visita.colchones or '-' }}</p>
+        <p><strong>Forros:</strong> {{ visita.forros or '-' }}</p>
+        <p><strong>Cobija:</strong> {{ visita.cobija or '-' }}</p>
+        <p><strong>Almohadas:</strong> {{ visita.almohadas or '-' }}</p>
+
+        <h5 class="border-bottom pb-2 text-primary mt-3">3. Comedores</h5>
+        <p><strong>Comedores:</strong> {{ visita.comedores or '-' }}</p>
+        <p><strong>Estado comedores:</strong> {{ visita.estado_comedores or '-' }}</p>
+        <p><strong>Mesas:</strong> {{ visita.mesas or '-' }}</p>
+        <p><strong>Mesas suficientes:</strong> {{ visita.mesas_suficientes or '-' }}</p>
+        <p><strong>Sillas:</strong> {{ visita.sillas or '-' }}</p>
+        <p><strong>Mesas grupo:</strong> {{ visita.mesas_grupo or '-' }}</p>
+        <p><strong>Sillas completas:</strong> {{ visita.sillas_completas or '-' }}</p>
+        <p><strong>Mesas comedor:</strong> {{ visita.mesas_comedor or '-' }}</p>
+
+        <h5 class="border-bottom pb-2 text-primary mt-3">4. Mobiliario</h5>
+        <p><strong>Dotación habitaciones:</strong> {{ visita.dotacion_habitaciones or '-' }}</p>
+        <p><strong>Mobiliario almacenamiento:</strong> {{ visita.mobiliario_almacenamiento or '-' }}</p>
+        <p><strong>Mobiliario exclusivo:</strong> {{ visita.mobiliario_exclusivo or '-' }}</p>
+        <p><strong>Mobiliario exclusivo TH:</strong> {{ visita.mobiliario_exclusivo_th or '-' }}</p>
+        <p><strong>Sillas TH:</strong> {{ visita.sillas_th or '-' }}</p>
+
+        <h5 class="border-bottom pb-2 text-primary mt-3">5. Áreas y Botiquines</h5>
+        <p><strong>Áreas:</strong> {{ visita.areas or '-' }}</p>
+        <p><strong>Botiquines:</strong> {{ visita.botiquines or '-' }}</p>
+        <p><strong>Falta botiquín:</strong> {{ visita.falta_botiquin or '-' }}</p>
+    </div>
+</div>
+
+<a href="{{ url_for('jardin_detalle', jardin_id=jardin.id) }}" class="btn btn-secondary mt-3">
+    <i class="bi bi-arrow-left"></i> Volver
+</a>
+{% endblock %}

@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+{% block title %}Acta de Visita - {{ jardin.nombre }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-file-text text-primary"></i> Acta de Visita</h2>
+    <div>
+        <button onclick="window.print()" class="btn btn-primary">
+            <i class="bi bi-printer"></i> Imprimir / PDF
+        </button>
+        <a href="{{ url_for('descargar_acta_word', visita_id=visita.id) }}" class="btn btn-success">
+            <i class="bi bi-file-word"></i> Descargar Word
+        </a>
+        <a href="{{ url_for('visita_detalle', visita_id=visita.id) }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+</div>
+
+<!-- ========================================================== -->
+<!-- ACTA - FORMATO OFICIAL -->
+<!-- ========================================================== -->
+<div class="card" id="acta-contenido">
+    <div class="card-body p-4">
+        
+        <!-- ========================================================== -->
+        <!-- ENCABEZADO -->
+        <!-- ========================================================== -->
+        <div class="text-center border-bottom pb-3 mb-4">
+            <h2 class="text-primary">ACTA DE VISITA DE ACOMPAÑAMIENTO</h2>
+            <p class="text-muted">Jardines Infantiles - Subdirección Local</p>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- ACTA N° Y DATOS GENERALES -->
+        <!-- ========================================================== -->
+        <p><strong>ACTA N°</strong> {{ visita.id }}</p>
+        <p><strong>FECHA:</strong> Bogotá, {{ visita.fecha_visita.strftime('%d de %B de %Y') }}</p>
+        <p><strong>HORA:</strong> {{ visita.fecha_visita.strftime('%I:%M %p') }}</p>
+        <p><strong>LUGAR:</strong> {{ jardin.direccion or 'No registrada' }} - {{ jardin.localidad or 'No registrada' }}</p>
+        <p><strong>TEMA:</strong> Visita de acompañamiento al Jardín Infantil {{ jardin.nombre }}</p>
+
+        <!-- ========================================================== -->
+        <!-- ASISTENTES -->
+        <!-- ========================================================== -->
+        <p><strong>ASISTENTES:</strong></p>
+        <ul>
+            <li><strong>Visita realizada por:</strong> {{ visita.visita_realizada_por or 'No registrado' }}</li>
+            <li><strong>Perfil del visitante:</strong> {{ visita.perfil_visita or 'No registrado' }}</li>
+            <li><strong>Recibe la visita:</strong> {{ visita.recibe_visita or 'No registrado' }}</li>
+            <li><strong>Perfil de quien recibe:</strong> {{ visita.perfil_recibe or 'No registrado' }}</li>
+            {% if visita.otro_perfil %}
+            <li><strong>Otro perfil:</strong> {{ visita.otro_perfil }}</li>
+            {% endif %}
+        </ul>
+
+        <!-- ========================================================== -->
+        <!-- ORDEN DEL DÍA -->
+        <!-- ========================================================== -->
+        <p><strong>ORDEN DEL DÍA:</strong></p>
+        <ol>
+            <li>Verificación de cobertura y atención de los niños</li>
+            <li>Revisión del estado de infraestructura y servicios públicos</li>
+            <li>Evaluación de seguridad y control de vectores</li>
+            <li>Revisión de espacios pedagógicos y administrativos</li>
+            <li>Establecimiento de compromisos y acciones a seguir</li>
+        </ol>
+
+        <!-- ========================================================== -->
+        <!-- DESARROLLO -->
+        <!-- ========================================================== -->
+        <p><strong>DESARROLLO:</strong></p>
+
+        <p><strong>1. Verificación de cobertura y atención de los niños</strong></p>
+        <ul>
+            <li><strong>Cobertura Autorizada:</strong> {{ visita.cobertura_autorizada or 0 }} niños</li>
+            <li><strong>Sala Materna:</strong> {{ visita.sala_materna_atencion or 0 }} niños ({{ visita.asistencia_sala_materna or 0 }} asistentes)</li>
+            <li><strong>Caminadores:</strong> {{ visita.caminadores_atencion or 0 }} niños ({{ visita.asistencia_caminadores or 0 }} asistentes)</li>
+            <li><strong>Párvulos:</strong> {{ visita.parvulos_atencion or 0 }} niños ({{ visita.asistencia_parvulos or 0 }} asistentes)</li>
+            <li><strong>Prejardín:</strong> {{ visita.prejardin_atencion or 0 }} niños ({{ visita.asistencia_prejardin or 0 }} asistentes)</li>
+            <li><strong>Jardín:</strong> {{ visita.jardin_atencion or 0 }} niños ({{ visita.asistencia_jardin or 0 }} asistentes)</li>
+            <li><strong>Jardín Nocturno:</strong> {{ visita.jardin_nocturno_atencion or 0 }} niños ({{ visita.asistencia_jardin_nocturno or 0 }} asistentes)</li>
+        </ul>
+        <p><em>Se verifica la cobertura autorizada y la asistencia real de los niños en cada modalidad.</em></p>
+
+        <p><strong>2. Revisión del estado de infraestructura y servicios públicos</strong></p>
+        <ul>
+            <li><strong>Iluminación:</strong> {{ visita.iluminacion or 'No evaluado' }}</li>
+            <li><strong>Ventilación:</strong> {{ visita.ventilacion or 'No evaluado' }}</li>
+            <li><strong>Pisos:</strong> {{ visita.pisos_generales or 'No evaluado' }}</li>
+            <li><strong>Paredes:</strong> {{ visita.pintura or 'No evaluado' }} - {{ visita.estado_pintura or '' }}</li>
+            <li><strong>Puertas:</strong> {{ visita.estado_puertas or 'No evaluado' }}</li>
+            <li><strong>Baños:</strong> {{ visita.muros_sanitarios or 'No evaluado' }}</li>
+            <li><strong>Humedad:</strong> {{ visita.humedad or 'No evaluado' }}</li>
+            <li><strong>Filtraciones:</strong> {{ visita.filtraciones or 'No evaluado' }}</li>
+            <li><strong>Agua:</strong> {{ visita.agua or 'No evaluado' }}</li>
+            <li><strong>Luz:</strong> {{ visita.luz or 'No evaluado' }}</li>
+            <li><strong>Gas:</strong> {{ visita.gas or 'No evaluado' }}</li>
+            <li><strong>Internet:</strong> {{ visita.internet or 'No evaluado' }}</li>
+            <li><strong>Telefonía:</strong> {{ visita.telefonia or 'No evaluado' }}</li>
+            <li><strong>Licencia:</strong> {{ visita.licencia or 'No evaluado' }}</li>
+        </ul>
+        <p><em>Se realiza inspección visual de las condiciones de infraestructura y servicios públicos del jardín.</em></p>
+
+        <p><strong>3. Evaluación de seguridad y control de vectores</strong></p>
+        <ul>
+            <li><strong>Extintores:</strong> {{ visita.cantidad_extintores or 0 }} unidades</li>
+            {% if visita.fecha_extintor_1 %}
+            <li><strong>Fechas de extintores:</strong> {{ visita.fecha_extintor_1 }}{% if visita.fecha_extintor_2 %}, {{ visita.fecha_extintor_2 }}{% endif %}{% if visita.fecha_extintor_3 %}, {{ visita.fecha_extintor_3 }}{% endif %}</li>
+            {% endif %}
+            <li><strong>Vectores:</strong> {{ visita.vectores or 'No evaluado' }}</li>
+            <li><strong>Elementos en desuso:</strong> {{ visita.elementos_desuso or 'No evaluado' }}</li>
+            <li><strong>Pasto Natural:</strong> {{ visita.pasto_natural or 'No evaluado' }}</li>
+            <li><strong>Tanques:</strong> {{ visita.cantidad_tanques or 0 }} unidades ({{ visita.tipo_tanque or '' }})</li>
+        </ul>
+        <p><em>Se verifica la disponibilidad y estado de los elementos de seguridad y control de vectores.</em></p>
+
+        <p><strong>4. Revisión de espacios pedagógicos y administrativos</strong></p>
+        <ul>
+            <li><strong>Material Pedagógico:</strong> {{ visita.material_pedagogico or 'No evaluado' }}</li>
+            <li><strong>Área Recreativa:</strong> {{ visita.area_recreativa or 'No evaluado' }}</li>
+            <li><strong>Condiciones de permanencia:</strong> {{ visita.condiciones_permanencia or 'No evaluado' }}</li>
+            <li><strong>Administración de archivo:</strong> {{ visita.administracion_archivo or 'No evaluado' }}</li>
+            <li><strong>Orden administrativo:</strong> {{ visita.orden_administracion or 'No evaluado' }}</li>
+            <li><strong>Material didáctico:</strong> {{ visita.material_didactico or 'No evaluado' }}</li>
+        </ul>
+        <p><em>Se evalúan las condiciones de los espacios pedagógicos y la gestión administrativa del jardín.</em></p>
+
+        <!-- ========================================================== -->
+        <!-- COMPROMISOS -->
+        <!-- ========================================================== -->
+        <p><strong>Compromisos:</strong></p>
+
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Compromisos</th>
+                    <th>Responsables</th>
+                    <th>Fecha de Ejecución</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if visita.filtraciones == 'Si' %}
+                <tr>
+                    <td>Realizar mantenimiento y reparación de filtraciones en el techo</td>
+                    <td>{{ jardin.responsable or 'Responsable del jardín' }}</td>
+                    <td>Dentro de los próximos 15 días</td>
+                </tr>
+                {% endif %}
+                {% if visita.humedad == 'Si' %}
+                <tr>
+                    <td>Atender las humedades identificadas en paredes y superficies</td>
+                    <td>{{ jardin.responsable or 'Responsable del jardín' }}</td>
+                    <td>Dentro de los próximos 15 días</td>
+                </tr>
+                {% endif %}
+                {% if visita.luminarias_malas == 'Si' %}
+                <tr>
+                    <td>Reemplazar luminarias en mal estado</td>
+                    <td>{{ jardin.responsable or 'Responsable del jardín' }}</td>
+                    <td>Dentro de los próximos 8 días</td>
+                </tr>
+                {% endif %}
+                {% if visita.vectores == 'Si' %}
+                <tr>
+                    <td>Realizar control de vectores y fumigación</td>
+                    <td>{{ jardin.responsable or 'Responsable del jardín' }}</td>
+                    <td>Dentro de los próximos 8 días</td>
+                </tr>
+                {% endif %}
+                {% if visita.elementos_desuso == 'Si' %}
+                <tr>
+                    <td>Retirar elementos en desuso de las instalaciones</td>
+                    <td>{{ jardin.responsable or 'Responsable del jardín' }}</td>
+                    <td>Dentro de los próximos 10 días</td>
+                </tr>
+                {% endif %}
+                {% if visita.cambio_panales == 'No' %}
+                <tr>
+                    <td>Implementar espacio adecuado para cambio de pañales</td>
+                    <td>{{ jardin.responsable or 'Responsable del jardín' }}</td>
+                    <td>Dentro de los próximos 15 días</td>
+                </tr>
+                {% endif %}
+                {% if not visita.filtraciones and not visita.humedad and not visita.luminarias_malas and not visita.vectores and not visita.elementos_desuso and visita.cambio_panales != 'No' %}
+                <tr>
+                    <td colspan="3" class="text-center">No se establecieron compromisos durante esta visita</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <!-- ========================================================== -->
+        <!-- CONVOCATORIA -->
+        <!-- ========================================================== -->
+        <p><strong>CONVOCATORIA:</strong></p>
+        <p>Se propone una nueva reunión de seguimiento para el día 
+            {{ (visita.fecha_visita + timedelta(days=30)).strftime('%d de %B de %Y') }}
+            para verificar el cumplimiento de los compromisos adquiridos.</p>
+
+        <!-- ========================================================== -->
+        <!-- FIRMAS -->
+        <!-- ========================================================== -->
+        <p><strong>En constancia de lo anterior firman:</strong></p>
+
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Nombres y Apellidos</th>
+                    <th>Cargo o Tipo de vinculación</th>
+                    <th>Dependencia</th>
+                    <th>Firma</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ visita.visita_realizada_por or 'No registrado' }}</td>
+                    <td>{{ visita.perfil_visita or 'Visitante' }}</td>
+                    <td>Subdirección Local</td>
+                    <td>__________________________</td>
+                </tr>
+                <tr>
+                    <td>{{ visita.recibe_visita or 'No registrado' }}</td>
+                    <td>{{ visita.perfil_recibe or 'Responsable' }}</td>
+                    <td>{{ jardin.nombre or 'Jardín' }}</td>
+                    <td>__________________________</td>
+                </tr>
+                {% if visita.otro_perfil %}
+                <tr>
+                    <td>{{ visita.otro_perfil }}</td>
+                    <td>Otro</td>
+                    <td>{{ jardin.nombre or 'Jardín' }}</td>
+                    <td>__________________________</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <!-- ========================================================== -->
+        <!-- PIE DE PÁGINA -->
+        <!-- ========================================================== -->
+        <div class="mt-4">
+            <p><strong>Anexos:</strong> Fotografías de la visita (si se tomaron), listas de asistencia, documentos soporte.</p>
+            <p><strong>Elaboró:</strong> {{ visita.visita_realizada_por or 'No registrado' }} - {{ visita.perfil_visita or '' }}</p>
+            <p class="text-muted"><small>Fecha de elaboración: {{ visita.fecha_visita.strftime('%d/%m/%Y %H:%M') }}</small></p>
+        </div>
+
+    </div>
+</div>
+
+<!-- ========================================================== -->
+<!-- BOTONES DE ACCIÓN -->
+<!-- ========================================================== -->
+<div class="mt-3">
+    <button onclick="window.print()" class="btn btn-primary btn-lg">
+        <i class="bi bi-printer"></i> Imprimir / PDF
+    </button>
+    <a href="{{ url_for('descargar_acta_word', visita_id=visita.id) }}" class="btn btn-success btn-lg">
+        <i class="bi bi-file-word"></i> Descargar Word
+    </a>
+    <a href="{{ url_for('visita_detalle', visita_id=visita.id) }}" class="btn btn-secondary btn-lg">
+        <i class="bi bi-arrow-left"></i> Volver
+    </a>
+</div>
+
+<!-- ========================================================== -->
+<!-- ESTILOS PARA IMPRESIÓN -->
+<!-- ========================================================== -->
+<style>
+    @media print {
+        .navbar, .btn, .btn-group, footer {
+            display: none !important;
+        }
+        #acta-contenido {
+            border: none !important;
+            box-shadow: none !important;
+        }
+        .card {
+            border: none !important;
+        }
+        .card-body {
+            padding: 20px !important;
+        }
+        body {
+            background: white !important;
+        }
+        .container {
+            max-width: 100% !important;
+            padding: 0 !important;
+        }
+        .table {
+            font-size: 10pt !important;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Acta generada correctamente');
+    });
+</script>
+
+{% endblock %}

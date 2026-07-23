@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Listado de Jardines Infantiles{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="bi bi-tree text-success"></i> Jardines Infantiles</h1>
+
+<div class="table-responsive">
+    <table class="table table-hover table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Código SIRBE</th>
+                <th>Nombre del Jardín</th>
+                <th>Subdirección Local</th>
+                <th>Localidad</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for jardin in jardines %}
+            <tr>
+                <td><span class="badge bg-secondary">{{ jardin.codigo_sirbe }}</span></td>
+                <td>{{ jardin.nombre }}</td>
+                <td>{{ jardin.subdireccion_local or '-' }}</td>
+                <td>{{ jardin.localidad or '-' }}</td>
+                <td>
+                    <a href="{{ url_for('jardin_detalle', jardin_id=jardin.id) }}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-eye"></i> Ver
+                    </a>
+                    <a href="{{ url_for('visita_acompanamiento', jardin_id=jardin.id) }}" class="btn btn-success btn-sm">
+                        <i class="bi bi-plus-circle"></i> Visita
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i> No hay jardines registrados.
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

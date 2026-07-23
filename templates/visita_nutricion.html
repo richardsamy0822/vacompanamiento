@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+{% block title %}Visita de Nutrición - {{ jardin.nombre }}{% endblock %}
+
+{% block content %}
+<h2><i class="bi bi-heart-pulse text-success"></i> Visita de Nutrición</h2>
+<p><strong>Jardín:</strong> {{ jardin.nombre }} ({{ jardin.codigo_sirbe }})</p>
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST">
+            
+            <h5 class="border-bottom pb-2 text-primary">1. Elementos Faltantes</h5>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Elementos que faltan:</label>
+                    <input type="text" class="form-control" name="elementos_falta">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Falta depósito:</label>
+                    <select class="form-select" name="falta_deposito">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Falta medidas:</label>
+                    <select class="form-select" name="falta_medidas">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+            </div>
+
+            <h5 class="border-bottom pb-2 text-primary mt-4">2. Equipos</h5>
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <label class="form-label">Equipos frío:</label>
+                    <select class="form-select" name="equipos_frio">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Equipo baja:</label>
+                    <select class="form-select" name="equipo_baja">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Licuadora:</label>
+                    <select class="form-select" name="licuadora">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Estufa:</label>
+                    <select class="form-select" name="estufa">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+            </div>
+
+            <h5 class="border-bottom pb-2 text-primary mt-4">3. Alimentos</h5>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Almacenamiento alimentos:</label>
+                    <input type="text" class="form-control" name="almacenamiento_alimentos">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Formatos alimentos:</label>
+                    <select class="form-select" name="formatos_alimentos">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Documentos alimentos:</label>
+                    <select class="form-select" name="documentos_alimentos">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+            </div>
+
+            <h5 class="border-bottom pb-2 text-primary mt-4">4. Prácticas</h5>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Prácticas TH:</label>
+                    <select class="form-select" name="practicas_th">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Consulta manipula:</label>
+                    <select class="form-select" name="consulta_manipula">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Cumple minuta:</label>
+                    <select class="form-select" name="cumple_minuta">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Cumple porciones:</label>
+                    <select class="form-select" name="cumple_porciones">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Pesa infanómetro:</label>
+                    <select class="form-select" name="pesa_infanometro">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Pesa tallímetro:</label>
+                    <select class="form-select" name="pesa_tallimetro">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+            </div>
+
+            <h5 class="border-bottom pb-2 text-primary mt-4">5. Acta Sanitaria</h5>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Acta sanitaria:</label>
+                    <select class="form-select" name="acta_sanitaria">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Expedición acta sanitaria:</label>
+                    <input type="date" class="form-control" name="expedicion_acta_sanitaria">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Califica inspección:</label>
+                    <input type="text" class="form-control" name="califica_inspeccion">
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Expedición acta inspección:</label>
+                    <input type="date" class="form-control" name="expedicion_acta_inspeccion">
+                </div>
+            </div>
+
+            <h5 class="border-bottom pb-2 text-primary mt-4">6. Saneamiento</h5>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Plan saneamiento:</label>
+                    <select class="form-select" name="plan_saneamiento">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Recipiente AVU:</label>
+                    <select class="form-select" name="recipiente_avu">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Báscula pesaje:</label>
+                    <select class="form-select" name="bascula_pesaje">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Áreas bolsas:</label>
+                    <select class="form-select" name="areas_bolsas">
+                        <option value="">Seleccione...</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Estado contenedores:</label>
+                    <input type="text" class="form-control" name="estado_contenedores">
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="bi bi-save"></i> Guardar Visita de Nutrición
+                </button>
+                <a href="{{ url_for('jardin_detalle', jardin_id=jardin.id) }}" class="btn btn-secondary btn-lg">
+                    <i class="bi bi-x-circle"></i> Cancelar
+                </a>
+            </div>
+            
+        </form>
+    </div>
+</div>
+{% endblock %}

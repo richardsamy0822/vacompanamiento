@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Editar Personal - {{ jardin.nombre }}{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('jardin_detalle', jardin_id=jardin.id) }}" class="btn btn-outline-secondary mb-3">
+    <i class="bi bi-arrow-left"></i> Volver al jardín
+</a>
+
+<div class="card">
+    <div class="card-header bg-warning text-dark">
+        <h3><i class="bi bi-pencil-square"></i> Editar Personal</h3>
+        <p class="mb-0">{{ jardin.nombre }} ({{ jardin.codigo_sirbe }})</p>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Primer Nombre <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" name="primer_nombre" value="{{ personal.primer_nombre }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Segundo Nombre</label>
+                    <input type="text" class="form-control" name="segundo_nombre" value="{{ personal.segundo_nombre or '' }}">
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Primer Apellido <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" name="primer_apellido" value="{{ personal.primer_apellido }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Segundo Apellido</label>
+                    <input type="text" class="form-control" name="segundo_apellido" value="{{ personal.segundo_apellido or '' }}">
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Perfil <span class="text-danger">*</span></label>
+                    <select class="form-select" name="perfil" required>
+                        <option value="">Seleccione...</option>
+                        <option value="ADMINISTRADOR" {% if personal.perfil == 'ADMINISTRADOR' %}selected{% endif %}>ADMINISTRADOR</option>
+                        <option value="USUARIO" {% if personal.perfil == 'USUARIO' %}selected{% endif %}>USUARIO</option>
+                        <option value="DOCENTE" {% if personal.perfil == 'DOCENTE' %}selected{% endif %}>DOCENTE</option>
+                        <option value="AUXILIAR" {% if personal.perfil == 'AUXILIAR' %}selected{% endif %}>AUXILIAR</option>
+                        <option value="COORDINADOR" {% if personal.perfil == 'COORDINADOR' %}selected{% endif %}>COORDINADOR</option>
+                        <option value="DIRECTOR" {% if personal.perfil == 'DIRECTOR' %}selected{% endif %}>DIRECTOR</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Nivel Asignado</label>
+                    <input type="text" class="form-control" name="nivel_asignado" value="{{ personal.nivel_asignado or '' }}">
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Número de Contrato</label>
+                    <input type="text" class="form-control" name="numero_contrato" value="{{ personal.numero_contrato or '' }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Tipo de Contrato</label>
+                    <select class="form-select" name="tipo_contrato">
+                        <option value="">Seleccione...</option>
+                        <option value="FIJO" {% if personal.tipo_contrato == 'FIJO' %}selected{% endif %}>FIJO</option>
+                        <option value="INDEFINIDO" {% if personal.tipo_contrato == 'INDEFINIDO' %}selected{% endif %}>INDEFINIDO</option>
+                        <option value="OBRA" {% if personal.tipo_contrato == 'OBRA' %}selected{% endif %}>OBRA</option>
+                        <option value="PRESTACIÓN" {% if personal.tipo_contrato == 'PRESTACIÓN' %}selected{% endif %}>PRESTACIÓN DE SERVICIOS</option>
+                        <option value="TEMPORAL" {% if personal.tipo_contrato == 'TEMPORAL' %}selected{% endif %}>TEMPORAL</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <button type="submit" class="btn btn-warning btn-lg">
+                    <i class="bi bi-save"></i> Actualizar Personal
+                </button>
+                <a href="{{ url_for('jardin_detalle', jardin_id=jardin.id) }}" class="btn btn-secondary btn-lg">
+                    <i class="bi bi-x-circle"></i> Cancelar
+                </a>
+            </div>
+            
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Editar Visita - {{ jardin.nombre }}{% endblock %}
+
+{% block content %}
+<h2><i class="bi bi-pencil-square text-warning"></i> Editar Visita</h2>
+<p><strong>Jardín:</strong> {{ jardin.nombre }} ({{ jardin.codigo_sirbe }})</p>
+<p><strong>Fecha de visita:</strong> {{ visita.fecha_visita.strftime('%d/%m/%Y %H:%M') }}</p>
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST">
+            
+            <!-- SECCIÓN 1: DATOS GENERALES -->
+            <h5 class="border-bottom pb-2 text-primary">1. Datos Generales</h5>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Visita realizada por:</label>
+                    <input type="text" class="form-control" name="visita_realizada_por" value="{{ visita.visita_realizada_por or '' }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Perfil del visitante:</label>
+                    <input type="text" class="form-control" name="perfil_visita" value="{{ visita.perfil_visita or '' }}">
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Recibe la visita:</label>
+                    <input type="text" class="form-control" name="recibe_visita" value="{{ visita.recibe_visita or '' }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Perfil de quien recibe:</label>
+                    <input type="text" class="form-control" name="perfil_recibe" value="{{ visita.perfil_recibe or '' }}">
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Otro perfil:</label>
+                    <input type="text" class="form-control" name="otro_perfil" value="{{ visita.otro_perfil or '' }}">
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: COBERTURA -->
+            <h5 class="border-bottom pb-2 text-primary mt-4">2. Cobertura y Atención</h5>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Cobertura Autorizada:</label>
+                    <input type="number" class="form-control" name="cobertura_autorizada" value="{{ visita.cobertura_autorizada or 0 }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Sala Materna - Atención:</label>
+                    <input type="number" class="form-control" name="sala_materna_atencion" value="{{ visita.sala_materna_atencion or 0 }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Caminadores - Atención:</label>
+                    <input type="number" class="form-control" name="caminadores_atencion" value="{{ visita.caminadores_atencion or 0 }}">
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Párvulos - Atención:</label>
+                    <input type="number" class="form-control" name="parvulos_atencion" value="{{ visita.parvulos_atencion or 0 }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Prejardín - Atención:</label>
+                    <input type="number" class="form-control" name="prejardin_atencion" value="{{ visita.prejardin_atencion or 0 }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Jardín - Atención:</label>
+                    <input type="number" class="form-control" name="jardin_atencion" value="{{ visita.jardin_atencion or 0 }}">
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Jardín Nocturno - Atención:</label>
+                    <input type="number" class="form-control" name="jardin_nocturno_atencion" value="{{ visita.jardin_nocturno_atencion or 0 }}">
+                </div>
+            </div>
+
+            <!-- BOTÓN GUARDAR -->
+            <div class="mt-4">
+                <button type="submit" class="btn btn-warning btn-lg">
+                    <i class="bi bi-save"></i> Actualizar Visita
+                </button>
+                <a href="{{ url_for('visita_detalle', visita_id=visita.id) }}" class="btn btn-secondary btn-lg">
+                    <i class="bi bi-x-circle"></i> Cancelar
+                </a>
+            </div>
+            
+        </form>
+    </div>
+</div>
+{% endblock %}

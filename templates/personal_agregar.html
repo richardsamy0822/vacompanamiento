@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Agregar Personal - {{ jardin.nombre }}{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('jardin_detalle', jardin_id=jardin.id) }}" class="btn btn-outline-secondary mb-3">
+    <i class="bi bi-arrow-left"></i> Volver al jardín
+</a>
+
+<div class="card">
+    <div class="card-header bg-success text-white">
+        <h3><i class="bi bi-person-plus"></i> Agregar Personal</h3>
+        <p class="mb-0">{{ jardin.nombre }} ({{ jardin.codigo_sirbe }})</p>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Primer Nombre <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" name="primer_nombre" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Segundo Nombre</label>
+                    <input type="text" class="form-control" name="segundo_nombre">
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Primer Apellido <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" name="primer_apellido" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Segundo Apellido</label>
+                    <input type="text" class="form-control" name="segundo_apellido">
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Perfil <span class="text-danger">*</span></label>
+                    <select class="form-select" name="perfil" required>
+                        <option value="">Seleccione...</option>
+                        <option value="ADMINISTRADOR">ADMINISTRADOR</option>
+                        <option value="USUARIO">USUARIO</option>
+                        <option value="DOCENTE">DOCENTE</option>
+                        <option value="AUXILIAR">AUXILIAR</option>
+                        <option value="COORDINADOR">COORDINADOR</option>
+                        <option value="DIRECTOR">DIRECTOR</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Nivel Asignado</label>
+                    <input type="text" class="form-control" name="nivel_asignado">
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Número de Contrato</label>
+                    <input type="text" class="form-control" name="numero_contrato">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Tipo de Contrato</label>
+                    <select class="form-select" name="tipo_contrato">
+                        <option value="">Seleccione...</option>
+                        <option value="FIJO">FIJO</option>
+                        <option value="INDEFINIDO">INDEFINIDO</option>
+                        <option value="OBRA">OBRA</option>
+                        <option value="PRESTACIÓN">PRESTACIÓN DE SERVICIOS</option>
+                        <option value="TEMPORAL">TEMPORAL</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="bi bi-save"></i> Guardar Personal
+                </button>
+                <a href="{{ url_for('jardin_detalle', jardin_id=jardin.id) }}" class="btn btn-secondary btn-lg">
+                    <i class="bi bi-x-circle"></i> Cancelar
+                </a>
+            </div>
+            
+        </form>
+    </div>
+</div>
+{% endblock %}
